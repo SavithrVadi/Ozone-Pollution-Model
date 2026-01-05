@@ -13,4 +13,3 @@ pandas
 numpy
 matplotlib
 seaborn
->>>>>>> 60f8fcc948996737b8248ce9cf42bad5519eedf0
