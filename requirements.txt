@@ -1,0 +1,8 @@
+flask
+flask-cors
+gunicorn
+pandas==2.3.3
+scikit-learn
+joblib
+numpy
+xgboost
