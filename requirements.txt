@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 flask
 flask-cors
 gunicorn
@@ -6,3 +7,12 @@ scikit-learn
 joblib
 numpy
 xgboost
+=======
+lightgbm
+optuna
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+>>>>>>> 60f8fcc948996737b8248ce9cf42bad5519eedf0
