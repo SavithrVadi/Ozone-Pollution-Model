@@ -1,9 +1,21 @@
-import React, { useState } from 'react';
+import { useMemo, useState } from "react";
 import axios from 'axios';
 import { Wind, Thermometer, Droplets, Activity, Info, AlertTriangle, CheckCircle } from 'lucide-react';
 import { RadialBarChart, RadialBar, Legend, Tooltip, ResponsiveContainer } from 'recharts';
+export default function App() {
+  const [tab, setTab] = useState("model"); // "model" | "info"
 
-function App() {
+  return (
+    <div className="appShell">
+      <main className="screen">
+        {tab === "model" ? <ModelScreen /> : <InfoScreen />}
+      </main>
+
+      <BottomTabs tab={tab} setTab={setTab} />
+    </div>
+  );
+}
+function ModelScreen() {
   const [formData, setFormData] = useState({
     // Defaults (approximate means)
     ozone_lag_1: 40,
@@ -317,5 +329,64 @@ function App() {
     </div>
   );
 }
+function InfoScreen() {
+  return (
+    <div className="screenInner">
+      <h1 className="pageTitle">About This Project</h1>
+      <p className="pageSub">
+        This app predicts ozone pollution using a machine-learning model trained on
+        meteorological and environmental features.
+      </p>
 
-export default App;
+      <section className="infoCard">
+        <h2>What it does</h2>
+        <ul>
+          <li>Predicts ozone from environmental conditions</li>
+          <li>Designed for quick scenario testing and demos</li>
+          <li>Runs as a web app + iPhone “Add to Home Screen” app (PWA)</li>
+        </ul>
+      </section>
+
+      <section className="infoCard">
+        <h2>How to use</h2>
+        <ol>
+          <li>Tap <b>Use Model</b></li>
+          <li>Enter inputs</li>
+          <li>Tap <b>Predict</b></li>
+        </ol>
+      </section>
+    </div>
+  );
+}
+
+function BottomTabs({ tab, setTab }) {
+  const activeIndex = useMemo(() => (tab === "model" ? 0 : 1), [tab]);
+
+  return (
+    <nav className="bottomTabs" aria-label="Bottom navigation">
+      <div
+        className="tabPill"
+        style={{ transform: `translateX(${activeIndex * 100}%)` }}
+      />
+
+      <button
+        className={`tabBtn ${tab === "model" ? "active" : ""}`}
+        onClick={() => setTab("model")}
+        type="button"
+      >
+        <span className="tabIcon">⚡</span>
+        <span className="tabLabel">Use Model</span>
+      </button>
+
+      <button
+        className={`tabBtn ${tab === "info" ? "active" : ""}`}
+        onClick={() => setTab("info")}
+        type="button"
+      >
+        <span className="tabIcon">ℹ️</span>
+        <span className="tabLabel">Info</span>
+      </button>
+    </nav>
+  );
+}
+
